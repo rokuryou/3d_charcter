@@ -1,0 +1,37 @@
+[gd_scene load_steps=8 format=3 uid="uid://iv83bfbfw7u2"]
+
+[ext_resource type="Script" uid="uid://bo572ag2fvrsf" path="res://main.gd" id="1_7mycd"]
+[ext_resource type="PackedScene" uid="uid://cad1xebwt68ra" path="res://asset/crawling.tscn" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dwix2ihxjnuo" path="res://asset/fast_run.tscn" id="2_7mycd"]
+[ext_resource type="PackedScene" uid="uid://bdt46joncv0it" path="res://asset/standing_death_left_01.tscn" id="3_272bh"]
+[ext_resource type="PackedScene" uid="uid://djku0sbys6vrm" path="res://asset/walking.tscn" id="4_5vw27"]
+[ext_resource type="PackedScene" uid="uid://lpgqokeglayb" path="res://asset/walking_(1).tscn" id="5_kek77"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4c57u"]
+size = Vector2(60, 60)
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_7mycd")
+
+[node name="Crawling" parent="." instance=ExtResource("1_lquwl")]
+
+[node name="Fast Run" parent="." instance=ExtResource("2_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Standing Death Left 01" parent="." instance=ExtResource("3_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="Walking" parent="." instance=ExtResource("4_5vw27")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+
+[node name="Walking (1)" parent="." instance=ExtResource("5_kek77")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.319626, 13.266317)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_4c57u")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.683616, 12.186368)
